@@ -58,20 +58,20 @@ Use this path when `npx skills add` is unavailable.
 Install the skill in the directory that matches your agent. Several agents share
 the project-local `.agents/skills` directory, but global directories vary.
 
-| Agent          | Global directory            | Project directory  |
-| -------------- | --------------------------- | ------------------ |
-| Claude Code    | `~/.claude/skills`          | `.claude/skills`   |
-| Codex          | `~/.agents/skills`          | `.agents/skills`   |
-| Cursor         | `~/.cursor/skills`          | `.cursor/skills`   |
-| Devin          | `~/.config/devin/skills`    | `.devin/skills`    |
-| Gemini CLI     | `~/.gemini/skills`          | `.agents/skills`   |
-| GitHub Copilot | `~/.copilot/skills`         | `.agents/skills`   |
-| Grok Build     | `~/.grok/skills`            | `.grok/skills`     |
-| OpenCode       | `~/.config/opencode/skills` | `.opencode/skills` |
-| Warp           | `~/.agents/skills`          | `.agents/skills`   |
+| Agent               | Global directory            | Project directory  |
+| ------------------- | --------------------------- | ------------------ |
+| Claude Code         | `~/.claude/skills`          | `.claude/skills`   |
+| Codex               | `~/.agents/skills`          | `.agents/skills`   |
+| Cursor / Grok Build | `~/.cursor/skills`          | `.cursor/skills`   |
+| Grok Build CLI      | `~/.grok/skills`            | `.grok/skills`     |
+| Devin               | `~/.config/devin/skills`    | `.devin/skills`    |
+| Gemini CLI          | `~/.gemini/skills`          | `.agents/skills`   |
+| GitHub Copilot      | `~/.copilot/skills`         | `.agents/skills`   |
+| OpenCode            | `~/.config/opencode/skills` | `.opencode/skills` |
+| Warp                | `~/.agents/skills`          | `.agents/skills`   |
 
 > [!TIP]
-> Added directories were last checked against the installer on **September 24, 2026**.
+> The manual installation paths above were checked on **December 4, 2026**.
 > See [vercel-labs/skills](https://github.com/vercel-labs/skills#supported-agents)
 > for the full, maintained list.
 

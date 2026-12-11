@@ -27,7 +27,7 @@
 
 # ParadeDB Agent Skills
 
-Agent skills for building with [ParadeDB](https://paradedb.com). The first skill, `paradedb-skill`, helps with text and vector search, filters, facets, and joins in Postgres. Once installed, it activates when you ask your agent about:
+Agent skills for building with [ParadeDB](https://paradedb.com). The first skill, `paradedb`, helps with text and vector search, filters, facets, and joins in Postgres. Once installed, it activates when you ask your agent about:
 
 - ParadeDB
 - ParadeDB indexing and BM25 scoring
@@ -82,7 +82,7 @@ the project-local `.agents/skills` directory, but global directories vary.
 For example, for Claude Code:
 
 ```bash
-TARGET_DIR="$HOME/.claude/skills/paradedb-skill"
+TARGET_DIR="$HOME/.claude/skills/paradedb"
 
 mkdir -p "$TARGET_DIR"
 curl -fsSL \
@@ -92,7 +92,7 @@ chmod +x "$TARGET_DIR/scripts/paradedb-docs"
 ```
 
 For project-local installs, change `TARGET_DIR` to the corresponding project
-directory (for example, `.agents/skills/paradedb-skill` or `.claude/skills/paradedb-skill`).
+directory (for example, `.agents/skills/paradedb` or `.claude/skills/paradedb`).
 
 ## Implementation
 
@@ -135,7 +135,7 @@ MIT License. See [LICENSE](LICENSE) for details.
 ## Publishing a release
 
 After merging changes, push a version tag such as `v0.1.0`. The release workflow
-publishes `paradedb-skill.zip` with the skill, examples, and helper script.
+publishes `paradedb.zip` with the skill, examples, and helper script.
 Update the website's Agent Skills discovery index with the new tag and the
 archive's SHA-256 digest after the release is available. The website also uses that tag to serve the Markdown and
 companion files at its skill URLs.

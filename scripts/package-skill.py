@@ -14,7 +14,7 @@ FILES = {
 
 # Fixed timestamps, modes, and uncompressed entries keep the digest independent
 # of checkout timestamps, host platform, and compression-library versions.
-with ZipFile(ROOT / "paradedb-skill.zip", "w") as archive:
+with ZipFile(ROOT / "paradedb.zip", "w") as archive:
     for name, mode in FILES.items():
         entry = ZipInfo(name)
         entry.create_system = 3

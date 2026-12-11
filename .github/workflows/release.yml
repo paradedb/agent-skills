@@ -23,4 +23,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
-        run: gh release create "$RELEASE_TAG" paradedb-skill.zip --verify-tag --generate-notes
+        run: gh release create "$RELEASE_TAG" paradedb.zip --verify-tag --generate-notes

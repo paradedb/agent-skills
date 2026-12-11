@@ -1,5 +1,5 @@
 ---
-name: paradedb-skill
+name: paradedb
 description: >
   Expert guidance on ParadeDB text and vector search, hybrid search
   (BM25 + semantic), filters, facets, joins, and aggregations in Postgres. Use when writing

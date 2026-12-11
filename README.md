@@ -58,22 +58,7 @@ Instead of bundling static docs that can become stale, this skill instructs agen
 The skill includes a tiny script called `scripts/paradedb-docs` that allows the agent to fetch only the documentation using `curl`. This approach ensures the agent sees the
 full content of docs instead of a summarized view and makes it easy to allow the agent to fetch the docs freely without also granting it unrestricted access to `curl`.
 
-This is the [script](./scripts/paradedb-docs):
-
-```bash
-#!/bin/bash
-
-set -euo pipefail
-
-DOC_PATH=$1
-
-if [[ "$DOC_PATH" != *.md && "$DOC_PATH" != *.txt ]]; then
-  echo "Error: doc path must end in .md or .txt" >&2
-  exit 1
-fi
-
-curl -fsSL "https://www.paradedb.com/docs/$DOC_PATH"
-```
+See [`scripts/paradedb-docs`](./scripts/paradedb-docs) for the implementation.
 
 ### Example Prompts
 

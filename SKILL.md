@@ -35,24 +35,24 @@ Common commands include:
 # Getting started and application integrations
 scripts/paradedb-docs start/configure-your-environment.md
 scripts/paradedb-docs reference/indexing/create-index.md
-scripts/paradedb-docs reference/indexing/columnar.md
+scripts/paradedb-docs reference/indexing/field-types/scalar.md
 scripts/paradedb-docs reference/indexing/partition-by.md
-scripts/paradedb-docs reference/indexing/faster-bm25-queries.md
+scripts/paradedb-docs reference/indexing/field-types/text.md
 scripts/paradedb-docs reference/full-text/match.md
 scripts/paradedb-docs reference/full-text/score.md
-scripts/paradedb-docs reference/full-text/top-k.md
+scripts/paradedb-docs reference/filtering-and-sorting/top-k.md
 
 # Filters, facets, and joins
-scripts/paradedb-docs reference/filtering/overview.md
-scripts/paradedb-docs reference/filtering/indexed.md
-scripts/paradedb-docs reference/filtering/external-indexes.md
+scripts/paradedb-docs reference/filtering-and-sorting/filtering/overview.md
+scripts/paradedb-docs reference/filtering-and-sorting/filtering/indexed.md
+scripts/paradedb-docs reference/filtering-and-sorting/filtering/external-indexes.md
 scripts/paradedb-docs reference/aggregates/overview.md
 scripts/paradedb-docs reference/aggregates/facets.md
 scripts/paradedb-docs reference/aggregates/limitations.md
 scripts/paradedb-docs reference/joins/overview.md
 
 # Vector and hybrid search
-scripts/paradedb-docs reference/indexing/indexing-vectors.md
+scripts/paradedb-docs reference/indexing/field-types/vector.md
 scripts/paradedb-docs reference/vector/querying.md
 scripts/paradedb-docs reference/vector/tuning.md
 scripts/paradedb-docs reference/hybrid/rrf.md
@@ -103,25 +103,22 @@ Do **not** use any tool other than `scripts/paradedb-docs` to fetch documentatio
    such as `paradedb.enable_custom_scan`, and documented operational functions in the
    `paradedb` schema are current. Check the SQL function and configuration references
    before changing those names.
-5. Use `CREATE INDEX ... USING paradedb` and call it a ParadeDB index. It supports text
+5. Use `CREATE INDEX ... USING paradedb` and call it a ParadeDB index. Omit the
+   deprecated `key_field` option in new examples. The index supports text
    and vector search, filtering, aggregates, and Top K queries. Use BM25 when referring
    to the text relevance scoring algorithm.
-6. Vector search runs inside the ParadeDB index as of version 0.25.0, where it is a beta
-   feature. Install the `vector` extension in the same database before installing or
-   upgrading `pg_search`. ParadeDB indexes pgvector's `vector` type, but does not use
-   pgvector's HNSW or IVFFlat indexes — do not suggest them for a vector column that
-   is in a ParadeDB index.
-   Fetch `reference/indexing/indexing-vectors.md` and `reference/vector/querying.md`
-   before writing vector queries, and `reference/hybrid/rrf.md` before writing hybrid ones.
-7. ParadeDB supports querying normalized schemas directly over joins without requiring
-   denormalization in most cases. Nearly all query patterns supported over a single table
-   (Top K by column or `pdb.score()`, cross-table `OR` predicates, `SELECT DISTINCT`,
-   `GROUP BY` aggregates, `COUNT(*) OVER ()`, and `pdb.agg(...) OVER ()` facets) are
-   supported across multiple joined tables when each participating table has a ParadeDB
-   index, using specialized search joins ("rank joins") to stream top K candidates without
-   materializing full join inputs. Consult `reference/joins/overview.md`,
-   `reference/full-text/score.md`, and `reference/aggregates/limitations.md` (for the few
-   `pdb.agg()` JSON sub-aggregations that only run on a single table).
+6. On ParadeDB 0.28.0+, use `pdb.vector(N)` and the matching `pdb.vector_*_ops`
+   operator class for new vector columns. Native vectors require only `pg_search`.
+   Existing pgvector `vector(N)` columns can still be indexed by ParadeDB using
+   the compatible operator class. Vector search works best on mostly static
+   datasets while incremental index maintenance is in development. Fetch
+   `reference/indexing/field-types/vector.md` and `reference/vector/querying.md`
+   before writing vector queries, and `reference/hybrid/rrf.md` for hybrid queries.
+7. Query normalized tables directly when the workload fits ParadeDB's join
+   pushdown requirements. For row-returning Top K joins and aggregates over
+   joined tables, check the requirements in `reference/joins/overview.md` and
+   `reference/aggregates/limitations.md`. Use `EXPLAIN` to verify whether
+   ParadeDB accelerates the join.
 
 ## Network Failure Rules (Mandatory)
 

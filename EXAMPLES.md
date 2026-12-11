@@ -88,8 +88,9 @@ How do I filter on a field whose values are case-sensitive when the default toke
 
 ## Vector Search
 
-> Native vector search inside the ParadeDB index is a beta feature in `0.25.0` and above.
-> ParadeDB uses pgvector's `vector` type, but its own SPANN-style index — not pgvector's HNSW or IVFFlat.
+> On ParadeDB 0.28.0+, use `pdb.vector(N)` for new embeddings. The native type
+> requires only `pg_search`. ParadeDB can also index existing pgvector
+> `vector(N)` columns.
 
 ```text
 How do I add a vector column to my ParadeDB index and run nearest-neighbour search?
@@ -104,7 +105,7 @@ My vector results change between runs. How do I make the ordering deterministic?
 
 How do I tune ParadeDB to trade recall against latency?
 
-What do training_sample_ratio and max_leaf_size do at index build time?
+What do training_sample_ratio and target_leaf_size do at index build time?
 
 How does vector quantization work, and when do configuration changes require REINDEX?
 

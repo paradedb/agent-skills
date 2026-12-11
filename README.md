@@ -43,56 +43,14 @@ Agent skills for building with [ParadeDB](https://paradedb.com). The first skill
 
 ## Installation
 
-### One-Line Install (Recommended)
+From your project directory, run:
 
 ```bash
 npx skills add paradedb/agent-skills
 ```
 
-`npx skills add` is the most stable installation path because the installer keeps up with agent-specific directory conventions.
-
-The skill loads in your coding agent and applies when you write or troubleshoot
-ParadeDB SQL. Its helper fetches public documentation. SQL runs against the
-Postgres database you connect your agent to.
-
-### Manual Installation (Fallback)
-
-Use this path when `npx skills add` is unavailable.
-
-Install the skill in the directory that matches your agent. Several agents share
-the project-local `.agents/skills` directory, but global directories vary.
-
-| Agent               | Global directory            | Project directory  |
-| ------------------- | --------------------------- | ------------------ |
-| Claude Code         | `~/.claude/skills`          | `.claude/skills`   |
-| Codex               | `~/.agents/skills`          | `.agents/skills`   |
-| Cursor / Grok Build | `~/.cursor/skills`          | `.cursor/skills`   |
-| Grok Build CLI      | `~/.grok/skills`            | `.grok/skills`     |
-| Devin               | `~/.config/devin/skills`    | `.devin/skills`    |
-| Gemini CLI          | `~/.gemini/skills`          | `.agents/skills`   |
-| GitHub Copilot      | `~/.copilot/skills`         | `.agents/skills`   |
-| OpenCode            | `~/.config/opencode/skills` | `.opencode/skills` |
-| Warp                | `~/.agents/skills`          | `.agents/skills`   |
-
-> [!TIP]
-> The manual installation paths above were checked on **December 4, 2026**.
-> See [vercel-labs/skills](https://github.com/vercel-labs/skills#supported-agents)
-> for the full, maintained list.
-
-For example, for Claude Code:
-
-```bash
-TARGET_DIR="$HOME/.claude/skills/paradedb"
-
-mkdir -p "$TARGET_DIR"
-curl -fsSL \
-  "https://github.com/paradedb/agent-skills/archive/main.tar.gz" \
-  | tar -xzf - -C "$TARGET_DIR" --strip-components=1
-chmod +x "$TARGET_DIR/scripts/paradedb-docs"
-```
-
-For project-local installs, change `TARGET_DIR` to the corresponding project
-directory (for example, `.agents/skills/paradedb` or `.claude/skills/paradedb`).
+Choose your coding agent when prompted. For supported agents and installer
+options, see the [Skills CLI documentation](https://github.com/vercel-labs/skills#supported-agents).
 
 ## Implementation
 

@@ -17,13 +17,10 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Package the skill
-        run: |
-          git archive --format=tar --prefix=paradedb-skill/ HEAD \
-            SKILL.md EXAMPLES.md LICENSE scripts/paradedb-docs |
-            gzip -n > paradedb-skill.tar.gz
+        run: python3 scripts/package-skill.py
 
       - name: Publish the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
-        run: gh release create "$RELEASE_TAG" paradedb-skill.tar.gz --verify-tag --generate-notes
+        run: gh release create "$RELEASE_TAG" paradedb-skill.zip --verify-tag --generate-notes

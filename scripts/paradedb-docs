@@ -9,4 +9,8 @@ if [[ "$DOC_PATH" != *.md && "$DOC_PATH" != *.txt ]]; then
   exit 1
 fi
 
-curl -fsSL "https://www.paradedb.com/docs/$DOC_PATH"
+if [[ "$DOC_PATH" == "llms.txt" ]]; then
+  curl -fsSL "https://www.paradedb.com/llms.txt"
+else
+  curl -fsSL "https://www.paradedb.com/docs/$DOC_PATH"
+fi

@@ -51,6 +51,10 @@ npx skills add paradedb/agent-skills
 
 `npx skills add` is the most stable installation path because the installer keeps up with agent-specific directory conventions.
 
+The skill loads in your coding agent and applies when you write or troubleshoot
+ParadeDB SQL. Its helper fetches public documentation. SQL runs against the
+Postgres database you connect your agent to.
+
 ### Manual Installation (Fallback)
 
 Use this path when `npx skills add` is unavailable.
@@ -127,3 +131,11 @@ See [EXAMPLES.md](EXAMPLES.md) for categorized prompt examples.
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+## Publishing a release
+
+After merging changes, push a version tag such as `v0.1.0`. The release workflow
+publishes `paradedb-skill.tar.gz` with the skill, examples, and helper script.
+Update the website's Agent Skills discovery index to the new tag after the
+release is available. The website also uses that tag to serve the Markdown and
+companion files at its skill URLs.

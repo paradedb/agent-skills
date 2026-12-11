@@ -83,7 +83,7 @@ See [EXAMPLES.md](EXAMPLES.md) for categorized prompt examples.
 
 - [ParadeDB Documentation](https://www.paradedb.com/docs/start/introduction)
 - [ParadeDB AI Agents Guide](https://www.paradedb.com/docs/start/ai-agents)
-- [LLM-Optimized Docs](https://www.paradedb.com/docs/llms-full.txt)
+- [LLM-Optimized Docs](https://www.paradedb.com/llms-full.txt)
 - [ParadeDB GitHub](https://github.com/paradedb/paradedb)
 
 ## Contributing

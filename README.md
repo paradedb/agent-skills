@@ -25,9 +25,9 @@
 
 ---
 
-# ParadeDB Agent Skill
+# ParadeDB Agent Skills
 
-An AI agent skill for [ParadeDB](https://paradedb.com) — fast text and vector search, filters, facets, and joins in Postgres. Once installed, the skill activates when you ask your agent about:
+Agent skills for building with [ParadeDB](https://paradedb.com). The first skill, `paradedb-skill`, helps with text and vector search, filters, facets, and joins in Postgres. Once installed, it activates when you ask your agent about:
 
 - ParadeDB
 - ParadeDB indexing and BM25 scoring

@@ -1,4 +1,4 @@
-name: Release agent skill
+name: Release Agent Skills
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   release:
-    name: Publish skill archive
+    name: Publish Agent Skills archives
     runs-on: ubuntu-latest
     steps:
       - name: Check out the tagged skill

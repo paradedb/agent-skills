@@ -1,4 +1,4 @@
-name: Release Agent Skills
+name: Publish ParadeDB Agent Skills
 
 on:
   push:
@@ -10,16 +10,16 @@ permissions:
 
 jobs:
   release:
-    name: Publish Agent Skills archives
+    name: Publish Agent Skills Archives
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the tagged skill
-        uses: actions/checkout@v6
+      - name: Checkout Tagged Skill
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Package the skill
+      - name: Package Skill
         run: python3 scripts/package-skill.py
 
-      - name: Publish the GitHub release
+      - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}

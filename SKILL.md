@@ -1,10 +1,9 @@
 ---
 name: paradedb
 description: >
-  Expert guidance on ParadeDB text and vector search, hybrid search
-  (BM25 + semantic), filters, facets, joins, and aggregations in Postgres. Use when writing
-  ParadeDB queries, creating ParadeDB indexes, indexing vectors, configuring
-  tokenizers, or implementing Elasticsearch-quality search in Postgres.
+  Use when installing or deploying ParadeDB, creating indexes, writing full-text,
+  vector, or hybrid search queries in Postgres, or troubleshooting ParadeDB SQL,
+  filters, facets, joins, and aggregations.
 ---
 
 # ParadeDB Skill
@@ -13,6 +12,7 @@ ParadeDB makes text and vector search, filters, facets, and joins fast in Postgr
 
 Use this skill when users ask about:
 
+- Installing pg_search, choosing a deployment, logical replication, and high availability
 - ParadeDB indexes, BM25 scoring, and relevance ranking
 - Vector search and hybrid search (keyword + semantic, fused with reciprocal rank fusion)
 - Tokenizers, token filters, fuzzy matching, and phrase queries
@@ -32,9 +32,17 @@ Pass the path after `/docs/` from an index URL, including the `.md` suffix.
 Common commands include:
 
 ```bash
+# Deployment and replication
+scripts/paradedb-docs operate/deploy/self-hosted/extension.md
+scripts/paradedb-docs operate/deploy/cloud.md
+scripts/paradedb-docs operate/deploy/logical-replication/getting-started.md
+scripts/paradedb-docs operate/deploy/enterprise.md
+scripts/paradedb-docs operate/deploy/self-hosted/high-availability.md
+
 # Getting started and application integrations
 scripts/paradedb-docs start/configure-your-environment.md
 scripts/paradedb-docs reference/indexing/create-index.md
+scripts/paradedb-docs reference/indexing/schema-modeling.md
 scripts/paradedb-docs reference/indexing/field-types/scalar.md
 scripts/paradedb-docs reference/indexing/partition-by.md
 scripts/paradedb-docs reference/indexing/field-types/text.md
@@ -90,6 +98,21 @@ the command for all arguments so you can fetch every page.
 
 Do **not** use any tool other than `scripts/paradedb-docs` to fetch documentation.
 
+## Choosing a deployment
+
+- If the user manages their own Postgres cluster, they can install `pg_search`
+  directly. Check the server's major version and platform before suggesting a package.
+- We recommend ParadeDB Cloud for fully managed Postgres with `pg_search` built in.
+- If the user wants to keep an existing primary on RDS, Aurora, Supabase, Neon,
+  Cloud SQL, or another service that supports logical replication, they can run
+  ParadeDB as a subscriber on Postgres 17 or later, in ParadeDB Cloud or on their
+  own infrastructure. Writes stay on the primary. Search results can lag behind
+  writes, and schema changes need to be applied on both sides. They can keep
+  both clusters or move the primary to ParadeDB later.
+- For read replicas and failover, distinguish logical replication from physical
+  replication of ParadeDB indexes. Community is designed for a single node.
+  Enterprise and Cloud replicate ParadeDB indexes to physical standbys.
+
 ## Response Guidelines
 
 1. Prefer runnable SQL examples over prose-only answers.
@@ -97,28 +120,31 @@ Do **not** use any tool other than `scripts/paradedb-docs` to fetch documentatio
    available in newer versions, so when you have database access and the answer depends on
    one, check first with `SELECT extversion FROM pg_extension WHERE extname = 'pg_search';`.
 3. If behavior is uncertain, call it out explicitly instead of guessing.
-4. Prefer current search operators and `pdb.*` query builders, scoring, and highlighting
-   functions over deprecated syntax unless the user requests compatibility with an older
-   version. Do not replace every `paradedb` occurrence: `USING paradedb`, runtime settings
-   such as `paradedb.enable_custom_scan`, and documented operational functions in the
-   `paradedb` schema are current. Check the SQL function and configuration references
-   before changing those names.
-5. Use `CREATE INDEX ... USING paradedb` and call it a ParadeDB index. Omit the
-   deprecated `key_field` option in new examples. The index supports text
-   and vector search, filtering, aggregates, and Top K queries. Use BM25 when referring
-   to the text relevance scoring algorithm.
-6. On ParadeDB 0.28.0+, use `pdb.vector(N)` and the matching `pdb.vector_*_ops`
+4. Prefer `|||` for any token, `&&&` for all tokens, `###` for a phrase, and
+   `===` for an exact indexed token. Use `@@@` with a `pdb.*` query builder when
+   no dedicated operator fits. Use `pdb.score` and `pdb.snippet` for ranking and highlighting.
+5. When a V1 deprecation warning appears, follow its `HINT` and check the results
+   and ranking after rewriting the SQL. Consult the SQL function reference for
+   maintenance functions supported by the installed version. For example,
+   `pdb.version_info()` replaces `paradedb.version_info()` after 0.28.0.
+   Keep `USING paradedb` and settings like `paradedb.enable_custom_scan`.
+6. Use `CREATE INDEX ... USING paradedb` and omit the deprecated `key_field`
+   option. Start with one wide ParadeDB index per table covering the columns
+   used for search, filters, sorting, grouping, aggregates, and joins.
+   BM25 refers to the text relevance scoring algorithm.
+7. On ParadeDB 0.28.0+, use `pdb.vector(N)` and the matching `pdb.vector_*_ops`
    operator class for new vector columns. Native vectors require only `pg_search`.
    Existing pgvector `vector(N)` columns can still be indexed by ParadeDB using
    the compatible operator class. Vector search works best on mostly static
    datasets while incremental index maintenance is in development. Fetch
    `reference/indexing/field-types/vector.md` and `reference/vector/querying.md`
    before writing vector queries, and `reference/hybrid/rrf.md` for hybrid queries.
-7. Query normalized tables directly when the workload fits ParadeDB's join
-   pushdown requirements. For row-returning Top K joins and aggregates over
-   joined tables, check the requirements in `reference/joins/overview.md` and
-   `reference/aggregates/limitations.md`. Use `EXPLAIN` to verify whether
-   ParadeDB accelerates the join.
+8. Prefer normalized tables. For join pushdown, each table needs a ParadeDB
+   index covering the join, filter, sort, and `SELECT DISTINCT` columns. Text and
+   JSON fields used here must be columnar. Top-level joins returning rows need
+   a `LIMIT` and a search operator or vector distance ordering. Aggregates over
+   joins don't require a `LIMIT`. Check `reference/joins/overview.md` and
+   `reference/aggregates/limitations.md` and verify pushdown with `EXPLAIN`.
 
 ## Network Failure Rules (Mandatory)
 

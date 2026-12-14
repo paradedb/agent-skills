@@ -5,6 +5,10 @@ This document contains example prompts you can use with the ParadeDB skill when 
 ## Getting Started & Setup
 
 ```text
+How do I install ParadeDB on my existing Postgres cluster?
+
+How do I get started with ParadeDB Cloud?
+
 What are the ways to index large datasets for search using ParadeDB?
 
 What's the quickest way to create a full-text searchable table?
@@ -93,6 +97,8 @@ How do I filter on a field whose values are case-sensitive when the default toke
 > `vector(N)` columns.
 
 ```text
+How do I index an existing pgvector column?
+
 How do I add a vector column to my ParadeDB index and run nearest-neighbour search?
 
 Which distance operator do I use, and how does it have to match the operator class I indexed with?
@@ -133,7 +139,7 @@ How do I run nearest-neighbour search and combine it with text search for hybrid
 ## Joins & Normalized Schemas
 
 ```text
-Should I denormalize my tables for search, or keep a normalized schema and join them?
+Should I normalize or denormalize my schema for ParadeDB?
 
 What ParadeDB features are only supported over a single table vs. over joins?
 
@@ -239,6 +245,8 @@ How do I paginate search results without the offset getting slow?
 ## Migration & Integration
 
 ```text
+How do I migrate from deprecated ParadeDB V1 SQL syntax?
+
 Translate this Elasticsearch query to ParadeDB SQL:
 {
   "query": {
@@ -277,6 +285,10 @@ How do I increase read throughput for a search-heavy workload?
 ## Operations & Deployment
 
 ```text
+Can I use ParadeDB with RDS, Supabase, Neon, or Cloud SQL without migrating?
+
+When should I use ParadeDB Community versus Enterprise?
+
 How do I deploy ParadeDB on Kubernetes with high availability?
 
 How do I set up logical replication from my primary Postgres into ParadeDB?

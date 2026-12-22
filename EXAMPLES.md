@@ -285,15 +285,13 @@ How do I increase read throughput for a search-heavy workload?
 ## Operations & Deployment
 
 ```text
-Can I use ParadeDB with RDS, Supabase, Neon, or Cloud SQL without migrating?
+I'm currently using RDS, Supabase, Neon, or Cloud SQL. What's the best way to deploy ParadeDB?
 
 When should I use ParadeDB Community versus Enterprise?
 
 How do I deploy ParadeDB on Kubernetes with high availability?
 
-How do I set up logical replication from my primary Postgres into ParadeDB?
-
-How do I handle schema changes on the publisher once logical replication is running?
+How do I set up logical replication from my primary Postgres into ParadeDB? Once replication is running, how do I handle schema changes on the publisher?
 
 How do I upgrade ParadeDB safely, and what do I need to do to my indexes?
 
